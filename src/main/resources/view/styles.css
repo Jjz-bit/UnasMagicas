@@ -1,0 +1,22 @@
+.root{
+    -fx-font-family: "Arial Black";
+    -fx-padding: 20;
+    -fx-background-color: #4599b3;
+}
+.button{
+    -fx-background-color: #2d7ff9;
+    -fx-text-fill:white;
+    -fx-font-weight:bold;
+    -fx-padding: 8 16 8 16;
+}
+.button:hover{
+    -fx-background-color: #1a62d6;
+}
+.label-error{
+    -fx-text-fill: #4a15d1;
+    -fx-font-weight: Calibri;
+}
+.Label{
+    -fx-font-size:20px;
+    -fx-font-weight: bold;
+}
