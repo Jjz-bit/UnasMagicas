@@ -165,7 +165,7 @@ public class PedidoUnasRepository {
             e.printStackTrace();
         }
     }
-
+// clave primaria unica
     public boolean existeCodigo(String codigo) {
         String sql = "SELECT COUNT(*) FROM pedido_unas WHERE codigo = ?";
         try (Connection conn = Conexion.getConexion();
@@ -179,7 +179,7 @@ public class PedidoUnasRepository {
         }
         return false;
     }
-
+//regla de negocio R2
     public int contarPedidosPorClienta(String rut) {
         String sql = "SELECT COUNT(*) FROM pedido_unas WHERE rut_clienta = ?";
         try (Connection conn = Conexion.getConexion();
@@ -193,7 +193,7 @@ public class PedidoUnasRepository {
         }
         return 0;
     }
-
+    //regla de negocio R3
     public int contarActivosPorTipo(String tipoPedido) {
         String sql = "SELECT COUNT(*) FROM pedido_unas WHERE tipo_pedido = ? AND estado <> 'Entregado'";
         try (Connection conn = Conexion.getConexion();

@@ -2,14 +2,14 @@ package org.unasmagicas.gestion.controller;
 
 import javafx.beans.property.SimpleStringProperty;
 import javafx.fxml.FXML;
-import javafx.scene.control.*;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
 import org.unasmagicas.gestion.app.AppNavigator;
 import org.unasmagicas.gestion.model.PedidoUnas;
 import org.unasmagicas.gestion.model.PedidoUnasRepository;
 
 import java.time.LocalDate;
-import java.util.Optional;
 
 public class ListaController {
     @FXML private TableView<PedidoUnas> tablaPedidos;
@@ -44,36 +44,14 @@ public class ListaController {
         PedidoUnas seleccionado = tablaPedidos.getSelectionModel().getSelectedItem();
         if (seleccionado != null) {
             AppNavigator.showViewWithData("form-view.fxml", "Editar Pedido - Uñas Mágicas", seleccionado);
-        } else {
-            mostrarAlerta(Alert.AlertType.WARNING, "Selección requerida", "Selecciona un pedido de la tabla para editar.");
         }
     }
 
     @FXML
     private void eliminarPedido() {
         PedidoUnas seleccionado = tablaPedidos.getSelectionModel().getSelectedItem();
-        if (seleccionado == null) {
-            mostrarAlerta(Alert.AlertType.WARNING, "Selección requerida", "Selecciona un pedido de la tabla para eliminar.");
-            return;
-        }
-
-        Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION);
-        confirmacion.setTitle("Confirmar eliminación");
-        confirmacion.setHeaderText("¿Eliminar el pedido " + seleccionado.getCodigo() + "?");
-        confirmacion.setContentText("Esta acción eliminará el registro permanentemente de la base de datos.");
-
-        Optional<ButtonType> resultado = confirmacion.showAndWait();
-        if (resultado.isPresent() && resultado.get() == ButtonType.OK) {
+        if (seleccionado != null) {
             repository.eliminar(seleccionado);
-            tablaPedidos.refresh();
         }
-    }
-
-    private void mostrarAlerta(Alert.AlertType tipo, String titulo, String mensaje) {
-        Alert alerta = new Alert(tipo);
-        alerta.setTitle(titulo);
-        alerta.setHeaderText(null);
-        alerta.setContentText(mensaje);
-        alerta.showAndWait();
     }
 }

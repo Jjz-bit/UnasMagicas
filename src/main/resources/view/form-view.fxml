@@ -1,115 +1,52 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-<?import java.lang.String?>
-<?import javafx.collections.FXCollections?>
 
 <VBox alignment="CENTER" spacing="12" stylesheets="@styles.css"
       xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="org.unasmagicas.gestion.controller.FormController">
 
-    <Label text="Registro de Pedido - Uñas Mágicas" styleClass="titulo-principal"/>
+    <Label text="Formulario de Pedido - Uñas Mágicas" styleClass="titulo-principal"/>
 
     <GridPane hgap="15" vgap="10" alignment="CENTER" prefWidth="880">
         <Label text="Código (UN-0000):" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
-        <TextField fx:id="txtCodigo" promptText="Ej: UN-1001" GridPane.rowIndex="0" GridPane.columnIndex="1" prefWidth="220"/>
+        <TextField fx:id="txtCodigo" promptText="Ej: UN-1001" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
 
-        <Label text="Tipo de Servicio:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
-        <ComboBox fx:id="cmbTipo" promptText="Seleccione tipo" GridPane.rowIndex="1" GridPane.columnIndex="1" prefWidth="220">
-            <items>
-                <FXCollections fx:factory="observableArrayList">
-                    <String fx:value="Set Press-On"/>
-                    <String fx:value="Manicura Esculpida"/>
-                </FXCollections>
-            </items>
-        </ComboBox>
+        <Label text="Tipo Servicio:" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+        <ComboBox fx:id="cmbTipo" prefWidth="200" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
 
-        <Label text="Fecha Solicitud:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
-        <DatePicker fx:id="dpFecha" GridPane.rowIndex="2" GridPane.columnIndex="1" prefWidth="220"/>
+        <Label text="Fecha Solicitud:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <DatePicker fx:id="dpFecha" prefWidth="200" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
 
-        <Label text="Tono Base:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
-        <ComboBox fx:id="cmbTono" promptText="Seleccione tono" GridPane.rowIndex="3" GridPane.columnIndex="1" prefWidth="220">
-            <items>
-                <FXCollections fx:factory="observableArrayList">
-                    <String fx:value="Nude"/>
-                    <String fx:value="Rojo"/>
-                    <String fx:value="Pastel"/>
-                    <String fx:value="Negro"/>
-                    <String fx:value="Francés"/>
-                </FXCollections>
-            </items>
-        </ComboBox>
+        <Label text="Tono Base:" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+        <TextField fx:id="txtTono" promptText="Ej: Nude pastel" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
 
-        <Label text="Decorativos (0-5):" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
-        <TextField fx:id="txtDecorativos" promptText="0 a 5" GridPane.rowIndex="4" GridPane.columnIndex="1" prefWidth="220"/>
+        <Label text="Decorativos (0-5):" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtDecorativos" promptText="0 a 5" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
 
-        <Label text="Estado:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
-        <ComboBox fx:id="cmbEstado" GridPane.rowIndex="5" GridPane.columnIndex="1" prefWidth="220">
-            <items>
-                <FXCollections fx:factory="observableArrayList">
-                    <String fx:value="Recibido"/>
-                    <String fx:value="En preparación"/>
-                    <String fx:value="Listo"/>
-                    <String fx:value="Entregado"/>
-                </FXCollections>
-            </items>
-        </ComboBox>
+        <Label text="Estado:" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+        <ComboBox fx:id="cmbEstado" prefWidth="200" GridPane.rowIndex="2" GridPane.columnIndex="3"/>
 
-        <Label text="RUT Clienta:" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
-        <TextField fx:id="txtRut" promptText="Ej: 19.456.789-2" GridPane.rowIndex="0" GridPane.columnIndex="3" prefWidth="220"/>
+        <Label text="RUT Clienta:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtRut" promptText="Ej: 12345678-9" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
 
-        <Label text="Nombre Clienta:" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
-        <TextField fx:id="txtNombreClienta" promptText="Nombre completo" GridPane.rowIndex="1" GridPane.columnIndex="3" prefWidth="220"/>
+        <Label text="Nombre Clienta:" GridPane.rowIndex="3" GridPane.columnIndex="2"/>
+        <TextField fx:id="txtNombre" promptText="Nombre y apellido" GridPane.rowIndex="3" GridPane.columnIndex="3"/>
 
-        <Label text="Teléfono (9 díg.):" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
-        <TextField fx:id="txtTelefono" promptText="Ej: 987654321" GridPane.rowIndex="2" GridPane.columnIndex="3" prefWidth="220"/>
+        <Label text="Teléfono (9 dígitos):" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtTelefono" promptText="Ej: 912345678" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
 
-        <Label text="Talla (Press-On):" GridPane.rowIndex="3" GridPane.columnIndex="2"/>
-        <ComboBox fx:id="cmbTalla" promptText="XS, S, M, L" GridPane.rowIndex="3" GridPane.columnIndex="3" prefWidth="220">
-            <items>
-                <FXCollections fx:factory="observableArrayList">
-                    <String fx:value="XS"/>
-                    <String fx:value="S"/>
-                    <String fx:value="M"/>
-                    <String fx:value="L"/>
-                </FXCollections>
-            </items>
-        </ComboBox>
+        <Label text="Talla (Press-On):" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cmbTalla" prefWidth="200" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
 
-        <Label text="Largo (Press-On):" GridPane.rowIndex="4" GridPane.columnIndex="2"/>
-        <ComboBox fx:id="cmbLargo" promptText="Corto, Medio, Largo, XL" GridPane.rowIndex="4" GridPane.columnIndex="3" prefWidth="220">
-            <items>
-                <FXCollections fx:factory="observableArrayList">
-                    <String fx:value="Corto"/>
-                    <String fx:value="Medio"/>
-                    <String fx:value="Largo"/>
-                    <String fx:value="XL"/>
-                </FXCollections>
-            </items>
-        </ComboBox>
+        <Label text="Largo (Press-On):" GridPane.rowIndex="5" GridPane.columnIndex="2"/>
+        <ComboBox fx:id="cmbLargo" prefWidth="200" GridPane.rowIndex="5" GridPane.columnIndex="3"/>
 
-        <Label text="Técnica (Esculpida):" GridPane.rowIndex="5" GridPane.columnIndex="2"/>
-        <ComboBox fx:id="cmbTecnica" promptText="Acrílico, Polygel, Soft gel" GridPane.rowIndex="5" GridPane.columnIndex="3" prefWidth="220">
-            <items>
-                <FXCollections fx:factory="observableArrayList">
-                    <String fx:value="Acrílico"/>
-                    <String fx:value="Polygel"/>
-                    <String fx:value="Soft gel"/>
-                </FXCollections>
-            </items>
-        </ComboBox>
+        <Label text="Técnica (Esculpida):" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cmbTecnica" prefWidth="200" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
 
         <Label text="Punta (Esculpida):" GridPane.rowIndex="6" GridPane.columnIndex="2"/>
-        <ComboBox fx:id="cmbPunta" promptText="Cuadrada, Almendra, Coffin, Stiletto" GridPane.rowIndex="6" GridPane.columnIndex="3" prefWidth="220">
-            <items>
-                <FXCollections fx:factory="observableArrayList">
-                    <String fx:value="Cuadrada"/>
-                    <String fx:value="Almendra"/>
-                    <String fx:value="Coffin"/>
-                    <String fx:value="Stiletto"/>
-                </FXCollections>
-            </items>
-        </ComboBox>
+        <ComboBox fx:id="cmbPunta" prefWidth="200" GridPane.rowIndex="6" GridPane.columnIndex="3"/>
     </GridPane>
 
     <Label fx:id="lblError" styleClass="label-error"/>
